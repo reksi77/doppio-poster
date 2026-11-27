@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Outfit'; src: url('fonts/outfit-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: 'Noto Sans Bengali'; src: url('fonts/bengali-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; font-family: 'Outfit', sans-serif; background: #160B26; overflow: hidden; }
+  .poster {
+    width: 1080px; height: 1350px; position: relative;
+    background:
+      radial-gradient(700px 500px at 85% -5%, rgba(240,102,74,.28), transparent 60%),
+      radial-gradient(600px 500px at -10% 30%, rgba(59,44,86,.9), transparent 65%),
+      linear-gradient(168deg, #241640 0%, #1B1030 55%, #140A24 100%);
+    color: #F3EEE9; padding: 54px 72px 46px;
+  }
+  /* faint sound-wave arcs top-right */
+  .waves { position: absolute; top: -40px; right: -70px; opacity: .5; }
+  .dots { position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+    background-image: radial-gradient(rgba(243,238,233,.14) 2px, transparent 2.5px);
+    background-size: 26px 26px; opacity: .35; }
+
+  .logo { width: 380px; display: block; margin: 2px auto 0; }
+  .tagline { text-align: center; font-size: 25px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: #F4A47E; margin-top: 14px; }
+
+  .hook { margin-top: 34px; text-align: center; font-weight: 900; line-height: 1.04; letter-spacing: -1px; }
+  .hook .l1 { font-size: 80px; }
+  .hook .l2 { font-size: 80px; color: #F0664A; }
+  .hook .l3 { font-size: 40px; font-weight: 800; color: #F3EEE9; margin-top: 8px; letter-spacing: 0; }
+  .hook .l3 em { font-style: normal; color: #F4A47E; }
+
+  /* speech bubbles */
+  .flow { margin-top: 34px; position: relative; height: 218px; }
+  .bubble { position: absolute; border-radius: 26px; padding: 18px 26px; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .bubble .who { font-size: 18px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 5px; }
+  .bubble .say { font-size: 35px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .b1 { left: 0; top: 0; width: 620px; background: #F3EEE9; color: #241640; transform: rotate(-2deg); }
+  .b1 .who { color: #F0664A; }
+  .b1 .say .bn { font-family: 'Noto Sans Bengali', sans-serif; font-weight: 700; }
+  .b2 { right: 0; top: 104px; width: 560px; background: #F0664A; color: #FFF7F0; transform: rotate(1.5deg); }
+  .b2 .who { color: #FFD9C7; }
+
+  /* notes card */
+  .notes { margin-top: 20px; background: #FFF9F2; color: #241640; border-radius: 28px;
+    padding: 24px 32px 20px; box-shadow: 0 22px 50px rgba(0,0,0,.45); position: relative; }
+  .notes .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .notes .head .t { font-size: 24px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
+  .notes .head .t span { color: #F0664A; }
+  .notes .head .when { font-size: 21px; font-weight: 700; color: #7A6A92; }
+  .notes ul { list-style: none; margin-top: 16px; }
+  .notes li { font-size: 29px; font-weight: 700; line-height: 1.25; padding: 8px 0 8px 44px; position: relative; border-top: 2px solid #EFE4D8; }
+  .notes li:first-child { border-top: none; }
+  .notes li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 32px; height: 32px;
+    background: #F0664A; color: #fff; border-radius: 50%; font-size: 20px; line-height: 32px; text-align: center; }
+  .notes li b { color: #F0664A; }
+  .ask { margin-top: 12px; background: #241640; color: #F3EEE9; border-radius: 18px; padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center; }
+  .ask .q { font-size: 26px; font-weight: 700; }
+  .ask .q span { color: #F4A47E; }
+  .ask .ts { font-size: 22px; font-weight: 800; color: #F4A47E; white-space: nowrap; }
+
+  /* fact strip */
+  .facts { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .chip { border: 2px solid rgba(243,238,233,.55); border-radius: 999px; padding: 10px 20px;
+    font-size: 23px; font-weight: 800; letter-spacing: .3px; }
+  .chip.hot { background: #F0664A; border-color: #F0664A; color: #fff; }
+
+  .foot { margin-top: 30px; text-align: center; }
+  .foot .url { font-size: 40px; font-weight: 900; letter-spacing: .5px; }
+  .foot .url span { color: #F0664A; }
+  .foot .sub { font-size: 22px; font-weight: 700; color: #C9BFD9; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <svg class="waves" width="520" height="520" viewBox="0 0 520 520" fill="none">
+    <circle cx="260" cy="260" r="120" stroke="#F0664A" stroke-width="3" opacity=".55"/>
+    <circle cx="260" cy="260" r="180" stroke="#F4A47E" stroke-width="3" opacity=".35"/>
+    <circle cx="260" cy="260" r="240" stroke="#F3EEE9" stroke-width="3" opacity=".18"/>
+  </svg>
+  <div class="dots"></div>
+
+  <!-- Official Doppio logo, unaltered; #3B2C56 -> #F3EEE9 on this dark background -->
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100"><defs><clipPath id="y"><circle cx="42" cy="46" r="26"/></clipPath></defs><circle cx="42" cy="46" r="26" fill="#F3EEE9"/><circle cx="62" cy="58" r="22" fill="#F0664A"/><circle cx="62" cy="58" r="22" fill="#F4A47E" clip-path="url(#y)"/><text x="100" y="68" font-family="Outfit" font-weight="700" font-size="50" fill="#F3EEE9">Dop<tspan fill="#F0664A">p</tspan>io</text></svg>
+  <div class="tagline">AI note taker &middot; meetings, classes &amp; calls</div>
+
+  <div class="hook">
+    <div class="l1">Bangla. English.</div>
+    <div class="l2">Same sentence.</div>
+    <div class="l3">Doppio got <em>every word.</em></div>
+  </div>
+
+  <div class="flow">
+    <div class="bubble b1">
+      <div class="who">Rafi &middot; speaking</div>
+      <div class="say"><span class="bn">আমরা launch করব</span> next week&hellip;</div>
+    </div>
+    <div class="bubble b2">
+      <div class="who">Sarah &middot; speaking</div>
+      <div class="say">&hellip;and the budget&rsquo;s approved.</div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="head"><div class="t">Meeting notes <span>&mdash; just ended</span></div><div class="when">SUMMARY + ACTIONS</div></div>
+    <ul>
+      <li>Launch next week &mdash; <b>Rafi</b></li>
+      <li>Budget approved &mdash; <b>Sarah</b></li>
+      <li>Action: send the deck by Friday</li>
+    </ul>
+    <div class="ask"><div class="q">Ask Doppio: <span>&ldquo;What did Rafi decide?&rdquo;</span></div><div class="ts">12:04 &#10003;</div></div>
+  </div>
+
+  <div class="facts">
+    <div class="chip hot">60+ languages</div>
+    <div class="chip">No bot joins</div>
+    <div class="chip">Audio never stored</div>
+    <div class="chip">Free &middot; 2 hrs/mo &middot; no card</div>
+  </div>
+
+  <div class="foot">
+    <div class="url">heydoppio<span>.com</span></div>
+    <div class="sub">Transcribes &amp; summarises in 60+ languages &mdash; even mid-sentence.</div>
+  </div>
+</div>
+</body>
+</html>
